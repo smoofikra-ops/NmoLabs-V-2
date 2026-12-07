@@ -49,8 +49,10 @@ const urlFor = (p) => site + (p === "/" ? "/" : "/" + p.replace(/^\/+|\/+$/g, ""
 function setTag(html, re, tag) { return re.test(html) ? html.replace(re, tag) : html.replace(/<\/head>/i, `    ${tag}\n  </head>`); }
 function setMeta(html, attr, key, content) {
   if (content === undefined || content === null) return html;
-  const re = new RegExp(`<meta\\s+[^>]*${attr}\\s*=\\s*["']${key.replace(/[.:]/g, "\\$&")}["'][^>]*>`, "i");
-  return setTag(html, re, `<meta ${attr}="${key}" content="${esc(content)}" />`);
+  // match the tag whether it is written with name= or property= (sites mix them for og:/twitter:)
+  const re = new RegExp(`<meta\\s+[^>]*(?:name|property)\\s*=\\s*["']${key.replace(/[.:]/g, "\\$&")}["'][^>]*>`, "gi");
+  html = html.replace(re, "");
+  return html.replace(/<\/head>/i, `    <meta ${attr}="${key}" content="${esc(content)}" />\n  </head>`);
 }
 
 function render(route) {
@@ -60,16 +62,17 @@ function render(route) {
   h = setTag(h, /<title>[\s\S]*?<\/title>/i, `<title>${esc(route.title)}</title>`);
   h = setMeta(h, "name", "description", route.description);
   h = setTag(h, /<link\s+[^>]*rel\s*=\s*["']canonical["'][^>]*>/i, `<link rel="canonical" href="${url}" />`);
-  h = setMeta(h, "name", "robots", route.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1");
+  h = setMeta(h, "name", "robots", route.robots ?? (route.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"));
   h = setMeta(h, "property", "og:type", route.ogType || "website");
   h = setMeta(h, "property", "og:url", url);
-  h = setMeta(h, "property", "og:title", route.title);
-  h = setMeta(h, "property", "og:description", route.description);
+  h = setMeta(h, "property", "og:title", route.ogTitle ?? route.title);
+  h = setMeta(h, "property", "og:description", route.ogDescription ?? route.description);
   if (cfg.siteName) h = setMeta(h, "property", "og:site_name", cfg.siteName);
   if (cfg.locale) h = setMeta(h, "property", "og:locale", cfg.locale);
   if (route.ogImage || cfg.ogImage) { h = setMeta(h, "property", "og:image", route.ogImage || cfg.ogImage); h = setMeta(h, "name", "twitter:card", "summary_large_image"); }
-  h = setMeta(h, "name", "twitter:title", route.title);
-  h = setMeta(h, "name", "twitter:description", route.description);
+  h = setMeta(h, "name", "twitter:title", route.twitterTitle ?? route.ogTitle ?? route.title);
+  h = setMeta(h, "name", "twitter:description", route.twitterDescription ?? route.ogDescription ?? route.description);
+  h = setMeta(h, "name", "twitter:url", url);
   // JSON-LD: drop blocks previously written by this tool, keep any hand-written ones in index.html
   h = h.replace(/\s*<script type="application\/ld\+json" data-seo="nmo">[\s\S]*?<\/script>/g, "");
   const ld = [...(cfg.jsonLdGlobal || []), ...(route.jsonLd || [])];
