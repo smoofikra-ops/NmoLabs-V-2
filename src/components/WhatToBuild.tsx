@@ -1,17 +1,58 @@
 
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { getShowcaseMedia } from '../data/showcaseMedia';
 import { useSite } from '../context/SiteContext';
 import { Globe, ShoppingBag, Smartphone, Database, LineChart, FileText, Blocks, Bot, ArrowRight, ArrowLeft } from 'lucide-react';
 import { triggerBookingModal } from './BookingModal';
 
 const BUILD_OPTIONS = [
-  { id: 'store', title: 'متجر إلكتروني', titleEn: 'E-Commerce Store', desc: 'متجر متكامل جاهز للبيع', descEn: 'Full-featured ready-to-sell store', icon: ShoppingBag, image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80' },
+  { id: 'store', title: 'متجر إلكتروني', titleEn: 'E-Commerce Store', desc: 'متجر متكامل جاهز للبيع', descEn: 'Full-featured ready-to-sell store', icon: ShoppingBag, image: '' },
   { id: 'app', title: 'تطبيق مخصص', titleEn: 'Custom Mobile App', desc: 'تطبيق جوال مبتكر لعملائك', descEn: 'Innovative mobile app for your clients', icon: Smartphone, image: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=800&q=80' },
   { id: 'ai', title: 'حل بالذكاء الاصطناعي', titleEn: 'Custom AI Solution', desc: 'أتمتة وتحليل متقدم للبيانات', descEn: 'Advanced automation and data analytics', icon: Bot, image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80' },
   { id: 'erp_crm', title: 'نظام إداري ERP', titleEn: 'ERP / CRM System', desc: 'إدارة متكاملة للموارد والعملاء', descEn: 'Integrated resource & customer management', icon: LineChart, image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80' },
-  { id: 'website', title: 'موقع احترافي', titleEn: 'Professional Website', desc: 'يعبر عن هويتك ويجذب العملاء', descEn: 'Reflects your identity and attracts customers', icon: Globe, image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80' },
+  { id: 'website', title: 'موقع احترافي', titleEn: 'Professional Website', desc: 'يعبر عن هويتك ويجذب العملاء', descEn: 'Reflects your identity and attracts customers', icon: Globe, image: '' },
 ];
+
+
+const ProjectImageSlideshow: React.FC<{ category: string; title: string; priority?: boolean }> = ({ category, title, priority = false }) => {
+  const media = getShowcaseMedia(category);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    if (paused || reduceMotion || media.length < 2) return;
+    const timer = window.setInterval(() => setActive(prev => (prev + 1) % media.length), 4700);
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion, media.length]);
+  if (!media.length) return null;
+  return (
+    <div className="absolute inset-0" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={media[active].src}
+          src={media[active].src}
+          alt={media[active].alt}
+          loading={priority && active === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          initial={{ opacity: 0, scale: 1.06 }}
+          animate={{ opacity: 0.76, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.025 }}
+          transition={{ duration: reduceMotion ? 0 : 1.35, ease: 'easeInOut' }}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      </AnimatePresence>
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/65 to-black/10" />
+      <span className="sr-only">{title}: {media[active].alt}</span>
+      {media.length > 1 && (
+        <div className="absolute top-4 right-4 flex gap-1.5" aria-hidden="true">
+          {media.map((item, i) => <span key={item.src} className={`h-1 rounded-full transition-all duration-500 ${i === active ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}`} />)}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const WhatToBuild = () => {
   const { config } = useSite();
@@ -77,12 +118,7 @@ export const WhatToBuild = () => {
               >
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
-                  <img 
-                    src={option.image} 
-                    alt={isEn ? option.titleEn : option.title} 
-                    className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent" />
+                  <ProjectImageSlideshow category={option.id} title={isEn ? option.titleEn : option.title} priority={idx === 0} />
                 </div>
                 
                 {/* Content */}
