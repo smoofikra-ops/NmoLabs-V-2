@@ -1,6 +1,7 @@
 import React from 'react';
 import { Megaphone, Share2, Search, PenTool, Layout as LayoutIcon } from 'lucide-react';
 import { StrictServiceSeoData } from '../lib/schemas';
+import { getShowcaseMedia } from './showcaseMedia';
 
 export type ServiceItem = {
   id: string;
@@ -38,7 +39,7 @@ export const servicesList: ServiceItem[] = [
     title: 'تأسيس المتاجر الإلكترونية',
     titleEn: 'E-Commerce Setup',
     icon: <LayoutIcon className="w-10 h-10" />,
-    image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1200',
+    image: getShowcaseMedia('store')[0]?.src,
     desc: 'من اختيار الاسم والهوية لين التشغيل والتسويق — نضبط لك متجر احترافي جاهز للبيع.',
     descEn: 'From naming and branding to operations and marketing — we build a professional, ready-to-sell store.',
     deliverables: ['باقة الانطلاقة', 'باقة النمو', 'باقة التشغيل الكامل', 'باقة مخصصة'],
