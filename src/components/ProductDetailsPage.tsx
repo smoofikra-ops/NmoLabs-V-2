@@ -95,6 +95,14 @@ export const ProductDetailsPage = ({ slug }: Props) => {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4">
+                  {product.externalUrl && (
+                    <a
+                      href={product.externalUrl}
+                      className="px-8 py-4 rounded-full font-bold text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-all text-center"
+                    >
+                      {isEn ? 'Visit Product Website' : 'زيارة موقع المنتج'}
+                    </a>
+                  )}
                   {product.demoAvailable && (
                     <button 
                       onClick={() => triggerBookingModal(isEn ? `Request Demo: ${product.titleEn}` : `طلب عرض: ${product.titleAr}`)}
