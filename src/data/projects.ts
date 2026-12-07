@@ -669,7 +669,7 @@ export const projects: Project[] = [
     resultsAvailable: false,
     brandColor: '#F59E0B',
     textTheme: 'light'
-  }
+  },
   {
     id: 'sys_merchant_compass',
     slug: 'merchant-compass',
