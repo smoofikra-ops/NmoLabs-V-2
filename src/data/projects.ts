@@ -670,4 +670,26 @@ export const projects: Project[] = [
     brandColor: '#F59E0B',
     textTheme: 'light'
   }
-];
+  {
+    id: 'sys_merchant_compass',
+    slug: 'merchant-compass',
+    titleAr: 'بوصلة التاجر',
+    titleEn: 'Merchant Compass',
+    category: 'systems',
+    sectorAr: 'التحليل المالي والتشغيلي للتجارة الإلكترونية',
+    sectorEn: 'Ecommerce Financial & Operational Intelligence',
+    summaryAr: 'منصة تساعد أصحاب المتاجر على فهم الربح الفعلي، وتحديد أين تتسرب الأرباح من تكاليف المنتجات والشحن والإعلانات والمصاريف، ثم تجربة قرارات مختلفة قبل تنفيذها.',
+    summaryEn: 'A decision-support platform for ecommerce merchants to understand actual profit, diagnose margin leakage across products, shipping and advertising, and simulate decisions before taking action.',
+    descriptionAr: 'بوصلة التاجر تجمع بيانات المبيعات والتكاليف في لوحة واضحة، وتحلل هوامش المساهمة والربحية، وتكشف أسباب الهدر المالي والتشغيلي. تتيح محاكاة أثر تغييرات الأسعار والشحن والميزانيات والمصاريف على النتائج المتوقعة، مع سجل لمتابعة القرارات، وشاشة للمقارنة بالمعايير الإرشادية للقطاع عند توفر بيانات ملائمة. تدعم عرضًا مخصصًا للتاجر أو المحاسب أو المدير المالي، مع توضيح الفرق بين البيانات التجريبية والمدخلة فعليًا. نتائج المحاكاة تقديرية وليست ضمانًا للربح.',
+    descriptionEn: 'Merchant Compass consolidates sales and cost inputs, analyzes margins and profitability, diagnoses financial leakage, and simulates pricing, shipping, advertising and operating-expense scenarios. It includes a decision log and clearly labeled indicative industry benchmarks, with role-specific views and clear separation of demo from actual data. Simulations are estimates, not guaranteed outcomes.',
+    status: 'in_progress',
+    featured: false,
+    size: 'standard',
+    cardSize: 'standard',
+    services: ['تحليل ربحية المتجر', 'تشخيص التكاليف والهدر', 'محاكاة القرارات', 'مقارنة معايير القطاع', 'سجل القرارات'],
+    technologies: ['React', 'TypeScript'],
+    resultsAvailable: false,
+    brandColor: '#0F766E',
+    textTheme: 'light'
+  },
+] ;
