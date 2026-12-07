@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { useSite } from '../context/SiteContext';
 import { ArrowRight } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 const PolicyContainer: React.FC<{ title: string, children: React.ReactNode }> = ({ title, children }) => {
   const { updateConfig } = useSite();
@@ -19,6 +20,10 @@ const PolicyContainer: React.FC<{ title: string, children: React.ReactNode }> = 
         <ArrowRight size={20} />
         العودة للرئيسية
       </button>
+      <Helmet>
+        <title>{`${title} | نمو لابز NMOLABS`}</title>
+        <meta name="description" content={`${title} الخاصة بموقع نمو لابز (NMOLABS) — شركة تقنية وتطوير رقمي في الرياض، المملكة العربية السعودية.`} />
+      </Helmet>
       <h1 className="text-3xl md:text-5xl font-black mb-8 font-tajawal">{title}</h1>
       <div className="prose prose-invert max-w-none prose-headings:text-[var(--color-secondary)] prose-headings:font-bold prose-a:text-[var(--color-primary)] prose-p:text-[var(--text-secondary)]">
         {children}

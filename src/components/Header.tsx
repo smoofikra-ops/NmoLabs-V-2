@@ -27,6 +27,9 @@ export const Header = () => {
     { nameAr: 'تواصل معنا', nameEn: 'Contact', act: 'contact' },
   ];
 
+  // Real URLs so search engines and AI crawlers can follow the navigation (click still handled in-app).
+  const navHref = (item: any) => item.route ? `/${item.route}` : item.act === 'hero' ? '/' : `/#${item.act}`;
+
   const handleNavClick = (item: any, idx: number) => {
     setActiveNav(idx);
     setIsMobileMenuOpen(false);
@@ -179,9 +182,10 @@ export const Header = () => {
             const isActive = activeNav === idx;
             const hasLiquid = isHovered || (isActive && hoveredNav === null);
             return (
-              <button 
+              <a 
                 key={idx}
-                onClick={() => handleNavClick(item, idx)}
+                href={navHref(item)}
+                onClick={(e) => { e.preventDefault(); handleNavClick(item, idx); }}
                 onMouseEnter={() => setHoveredNav(idx)}
                 onFocus={() => setHoveredNav(idx)}
                 className={`relative px-3.5 xl:px-4 py-2 text-[13px] xl:text-sm font-bold transition-all z-10 rounded-full flex items-center justify-center gap-1.5 ${hasLiquid ? 'text-[var(--color-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
@@ -194,7 +198,7 @@ export const Header = () => {
                   />
                 )}
                 {isEn ? item.nameEn : item.nameAr}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -264,14 +268,15 @@ export const Header = () => {
 
               <div className="flex flex-col gap-2 flex-1 justify-start overflow-y-auto">
                 {mainNavItems.map((item, idx) => (
-                  <button
+                  <a
                     key={idx}
-                    onClick={() => handleNavClick(item, idx)}
+                    href={navHref(item)}
+                    onClick={(e) => { e.preventDefault(); handleNavClick(item, idx); }}
                     className="text-right rtl:text-right ltr:text-left text-[var(--text-secondary)] hover:text-[var(--color-primary)] bg-[var(--surface-secondary)] hover:bg-[var(--surface-tertiary)] py-3.5 px-4 rounded-xl w-full font-bold transition-all duration-200 text-[15px] flex items-center gap-3 border border-[var(--border-default)] shadow-sm min-h-[48px]"
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] shrink-0" />
                     <span className="truncate">{isEn ? item.nameEn : item.nameAr}</span>
-                  </button>
+                  </a>
                 ))}
               </div>
 
