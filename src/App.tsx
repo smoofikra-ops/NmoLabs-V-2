@@ -50,6 +50,8 @@ const WorkPreview = lazy(() => import('./components/WorkPreview').then(module =>
 const ProductsPage = lazy(() => import('./components/ProductsPage').then(module => ({ default: module.ProductsPage || module.default })));
 const ProductsPreview = lazy(() => import('./components/ProductsPreview').then(module => ({ default: module.ProductsPreview })));
 const ProductDetailsPage = lazy(() => import('./components/ProductDetailsPage').then(module => ({ default: module.ProductDetailsPage || module.default })));
+const AppLegalPage = lazy(() => import('./components/AppLegalPages').then(module => ({ default: module.AppLegalPage })));
+import { isAppLegalKind } from './components/AppLegalPages';
 const ServiceDetailsPage = lazy(() => import('./components/ServiceDetailsPage').then(module => ({ default: module.ServiceDetailsPage })));
 
 const FounderPage = lazy(() => import('./components/FounderPage').then(module => ({ default: module.FounderPage })));
@@ -308,6 +310,10 @@ function AppContent() {
       ) : config.currentRoute === 'innovation-lab' ? (        <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-24"><div className="w-10 h-10 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div></div>}>          <InnovationLabPage />        </Suspense>      ) : config.currentRoute?.startsWith('innovation-lab/') ? (        <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-24"><div className="w-10 h-10 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div></div>}>          <ExperimentDetailsPage />        </Suspense>      ) : config.currentRoute === 'kyc' ? (<Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-24"><div className="w-10 h-10 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div></div>}><DiscoveryPortal /></Suspense>) : config.currentRoute === 'products' ? (
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-24"><div className="w-10 h-10 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div></div>}>
           <ProductsPage />
+        </Suspense>
+      ) : config.currentRoute?.startsWith('products/') && config.currentRoute.split('/').length === 3 && isAppLegalKind(config.currentRoute.split('/')[2]) ? (
+        <Suspense fallback={<div className="min-h-screen pt-36 text-center">Loading...</div>}>
+          <AppLegalPage slug={config.currentRoute.split('/')[1]} kind={config.currentRoute.split('/')[2] as import('./components/AppLegalPages').AppLegalKind}/>
         </Suspense>
       ) : config.currentRoute?.startsWith('products/') ? (
         <Suspense fallback={<div className="min-h-screen flex items-center justify-center pt-24"><div className="w-10 h-10 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin"></div></div>}>
