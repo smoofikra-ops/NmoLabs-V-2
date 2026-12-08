@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useSite } from '../context/SiteContext';
 import { productsData } from '../data/products';
+import { AppLegalLinks } from './AppLegalPages';
 import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Zap } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { triggerBookingModal } from './BookingModal';
@@ -233,6 +234,11 @@ export const ProductDetailsPage = ({ slug }: Props) => {
           </section>
 
         </div>
+      </div>
+
+      {/* Legal and app-store policy links: isolated addition, original visuals unchanged. */}
+      <div className="max-w-5xl mx-auto px-6 mb-20">
+        <AppLegalLinks slug={product.slug}/>
       </div>
 
       {/* CTA Section */}
