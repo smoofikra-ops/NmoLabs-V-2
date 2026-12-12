@@ -4,8 +4,25 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/api/public-audit",
+      "destination": "/api/public-audit"
+    },
+    {
+      "source": "/api/kyc-submit",
+      "destination": "/api/kyc-submit"
+    },
+    {
+      "source": "/api/voice-normalize",
+      "destination": "/api/voice-normalize"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/public-audit.ts": {
+      "maxDuration": 60
+    }
+  }
 }
