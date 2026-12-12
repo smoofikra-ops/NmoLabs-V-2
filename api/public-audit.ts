@@ -37,6 +37,7 @@ function validate(raw:unknown){
 }
 export default async function handler(req:Request,res:Response){
  res.setHeader('Cache-Control','no-store');
+ if(req.method==='GET'&&req.query?.health==='1')return res.json({success:true,service:'public-audit',provider:'PageSpeed Insights',keyConfigured:Boolean(process.env.PAGESPEED_API_KEY)});
  if(req.method!=='POST')return res.status(405).json({success:false,message:'Method not allowed'});
  const input=validate(req.body?.url);
  if(!input)return res.status(400).json({success:false,message:'أدخل رابط موقع عام وصحيح يبدأ بـ https://'});
@@ -45,7 +46,7 @@ export default async function handler(req:Request,res:Response){
  const cached=cache.get(key);
  if(cached&&cached.expires>Date.now())return res.json(cached.data);
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),46000);
+ const timeout=setTimeout(()=>controller.abort(),42000);
  try{
   const endpoint=new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
   endpoint.searchParams.set('url',input);
@@ -53,7 +54,16 @@ export default async function handler(req:Request,res:Response){
   for(const cat of scores)endpoint.searchParams.append('category',cat);
   if(process.env.PAGESPEED_API_KEY)endpoint.searchParams.set('key',process.env.PAGESPEED_API_KEY);
   const response=await fetch(endpoint,{signal:controller.signal});
-  if(!response.ok)throw Error('PageSpeed HTTP '+response.status);
+  if(!response.ok){
+   const status=response.status;
+   const payload=await response.text().catch(()=> '');
+   let reason='';
+   try{const parsed=JSON.parse(payload);reason=String(parsed?.error?.status||parsed?.error?.message||'').slice(0,180);}catch{}
+   console.warn('[public-audit] PageSpeed provider error', {status,reason,hasKey:Boolean(process.env.PAGESPEED_API_KEY)});
+   if(status===429||status===403) return res.status(503).json({success:false,code:'PAGESPEED_QUOTA',message:'خدمة Google وصلت لحد الطلبات المسموح حاليًا. تقدر تفحص موقعك مباشرة في PageSpeed، أو تحاول لاحقًا.',retryable:true});
+   if(status===400) return res.status(422).json({success:false,code:'PAGESPEED_URL',message:'Google ما قدرت تفحص هذا الرابط. تأكد أن الصفحة عامة ومتاحة بدون تسجيل دخول، وجرّب رابط الصفحة الرئيسية.',retryable:false});
+   throw Error('PageSpeed HTTP '+status);
+  }
   const json:any=await response.json();
   const lh=json.lighthouseResult;
   if(!lh?.categories)throw Error('PageSpeed incomplete');
@@ -66,6 +76,7 @@ export default async function handler(req:Request,res:Response){
   cache.set(key,{expires:Date.now()+1000*60*30,data});
   return res.json(data);
  }catch(error:any){
-  return res.status(502).json({success:false,message:error?.name==='AbortError'?'الفحص استغرق وقت أطول من المتوقع. حاول مرة ثانية.':'ما قدرنا نكمل الفحص من Google حاليًا. حاول بعد قليل.',retryable:true});
+  console.error('[public-audit] Unavailable', {type:error?.name||'Error',message:String(error?.message||'unknown').slice(0,180)});
+  return res.status(502).json({success:false,code:error?.name==='AbortError'?'PAGESPEED_TIMEOUT':'PAGESPEED_UNAVAILABLE',message:error?.name==='AbortError'?'استغرق فحص Google وقت أطول من المتوقع. جرّب مرة ثانية أو افتح الفحص المباشر.':'ما قدرنا نتواصل مع Google الآن. تقدر تستخدم صفحة PageSpeed الرسمية مباشرة.',retryable:true});
  }finally{clearTimeout(timeout);}
 }
