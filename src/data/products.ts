@@ -171,9 +171,9 @@ export const productsData: Product[] = [
     status: 'planning',
     featured: true,
     featuredOrder: 3,
-    summaryAr: 'نظام إحالات وولاء يحول العملاء الحاليين إلى سفراء للعلامة التجارية من خلال أكواد وروابط وQR مخصصة، مع مكافآت للسفير ومزايا للعميل الجديد.',
+    summaryAr: 'سفير النمو هو تطبيق تابع لشركة نمو لابس للتقنية والتسويق، يهدف إلى تحويل عملاء المتاجر الحاليين إلى سفراء للعلامة التجارية، بحيث يستقطبون عملاء جدد مقابل مكافآت شرائية، ضمن ضوابط مالية يحددها التاجر. وما يميز التطبيق هو محرك حماية الربحية والتحكم في تكلفة اكتساب العملاء',
     summaryEn: 'A referral and loyalty platform that turns existing customers into brand ambassadors using personalized codes, links, and QR codes, with rewards for ambassadors and incentives for new buyers.',
-    descriptionAr: 'منصة ذكية متكاملة لإدارة برامج الإحالة والولاء. تتيح للمتاجر إطلاق برامج تسويق بالعمولة لعملائها بسهولة، تتبع المبيعات الناتجة عن الإحالات، وتوزيع المكافآت بشكل آلي، مما يبني مجتمعاً ولائياً نشطاً.',
+    descriptionAr: 'سفير النمو هو تطبيق تابع لشركة نمو لابس للتقنية والتسويق، يهدف إلى تحويل عملاء المتاجر الحاليين إلى سفراء للعلامة التجارية، بحيث يستقطبون عملاء جدد مقابل مكافآت شرائية، ضمن ضوابط مالية يحددها التاجر. وما يميز التطبيق هو محرك حماية الربحية والتحكم في تكلفة اكتساب العملاء',
     descriptionEn: 'A comprehensive smart platform for managing referral and loyalty programs. It allows stores to easily launch customer affiliate programs, track referral sales, and distribute rewards automatically, building an active loyal community.',
     problemsAr: [
       'ارتفاع تكاليف الاستحواذ على العملاء عبر الإعلانات.',
