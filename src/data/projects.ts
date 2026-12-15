@@ -659,7 +659,7 @@ export const projects: Project[] = [
     category: 'systems',
     sectorAr: 'منظومة الإحالات الذكية والتسويق بالعمولة والولاء',
     sectorEn: 'Smart Referral, Affiliate & Customer Loyalty Engine',
-    summaryAr: 'منصة متطورة لإدارة برامج السفراء والإحالات ومكافآت العملاء، تحول العملاء الراضين إلى محرك نمو عضوي مستمر للعلامة التجارية.',
+    summaryAr: 'سفير النمو هو تطبيق تابع لشركة نمو لابس للتقنية والتسويق، يهدف إلى تحويل عملاء المتاجر الحاليين إلى سفراء للعلامة التجارية، بحيث يستقطبون عملاء جدد مقابل مكافآت شرائية، ضمن ضوابط مالية يحددها التاجر. وما يميز التطبيق هو محرك حماية الربحية والتحكم في تكلفة اكتساب العملاء',
     summaryEn: 'Advanced referral, loyalty, and brand ambassador management platform turning loyal customers into an active organic sales engine.',
     status: 'active',
     featured: true,
