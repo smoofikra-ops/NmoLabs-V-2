@@ -31,7 +31,7 @@
       "headers": [
         {
           "key": "Strict-Transport-Security",
-          "value": "max-age=31536000; includeSubDomains"
+          "value": "max-age=15552000"
         },
         {
           "key": "X-Content-Type-Options",
@@ -47,7 +47,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
+          "value": "camera=(), microphone=(self), geolocation=()"
         },
         {
           "key": "X-Permitted-Cross-Domain-Policies",
