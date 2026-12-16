@@ -32,7 +32,15 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - name: Install from committed lockfile
+      - name: Generate synchronized lockfile candidate (without committing)
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Upload lockfile candidate for maintainer review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: candidate-package-lock
+          path: package-lock.json
+          retention-days: 3
+      - name: Install from candidate lockfile
         run: npm ci --ignore-scripts
       - name: Type checking
         run: npm run lint
@@ -42,3 +50,6 @@ jobs:
         run: npm run build
       - name: Production dependency audit (high and critical)
         run: npm run audit:production
+
+      - name: Ensure committed lockfile matches dependencies
+        run: git diff --exit-code -- package-lock.json
