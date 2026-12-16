@@ -7,10 +7,23 @@ import {
   type User 
 } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 // Initialize the Firebase App
 const app = initializeApp(firebaseConfig);
+
+// App Check is intentionally opt-in until the Firebase web app has been registered
+// and legitimate booking traffic has been observed in Firebase App Check metrics.
+// The reCAPTCHA Enterprise *site key* is public; never put a secret/private key in VITE_.
+const appCheckSiteKey = import.meta.env.VITE_FIREBASE_APPCHECK_SITE_KEY;
+if (typeof window !== 'undefined' && typeof appCheckSiteKey === 'string' && appCheckSiteKey.trim()) {
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey.trim()),
+    isTokenAutoRefreshEnabled: true,
+  });
+}
+
 
 // Initialize Firestore with Database ID (Crucial constraint)
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
