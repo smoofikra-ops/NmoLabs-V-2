@@ -1,0 +1,44 @@
+name: NmoLabs Security Checks
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'api/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'package*.json'
+      - 'firestore.rules'
+      - 'vercel.json'
+      - '.github/workflows/security-checks.yml'
+  push:
+    branches:
+      - security/hardening-safe-20261216
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install from committed lockfile
+        run: npm ci --ignore-scripts
+      - name: Type checking
+        run: npm run lint
+      - name: API security unit tests
+        run: npm run test:security
+      - name: Build without environment secrets
+        run: npm run build
+      - name: Production dependency audit (high and critical)
+        run: npm run audit:production
