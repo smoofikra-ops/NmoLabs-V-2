@@ -1,3 +1,4 @@
+import { protectPublicPost } from './_security';
 import type { Request, Response } from 'express';
 
 // Public-only PageSpeed audit. Never fetch a URL entered by the visitor from this server.
@@ -37,8 +38,8 @@ function validate(raw:unknown){
 }
 export default async function handler(req:Request,res:Response){
  res.setHeader('Cache-Control','no-store');
- if(req.method==='GET'&&req.query?.health==='1')return res.json({success:true,service:'public-audit',provider:'PageSpeed Insights',keyConfigured:Boolean(process.env.PAGESPEED_API_KEY)});
- if(req.method!=='POST')return res.status(405).json({success:false,message:'Method not allowed'});
+ if(req.method==='GET'&&req.query?.health==='1')return res.json({success:true,service:'public-audit',provider:'PageSpeed Insights',status:'available'});
+ if(!protectPublicPost(req,res,'public-audit',10,10*60_000))return;
  const input=validate(req.body?.url);
  if(!input)return res.status(400).json({success:false,message:'أدخل رابط موقع عام وصحيح يبدأ بـ https://'});
  const strategy=req.body?.strategy==='desktop'?'desktop':'mobile';
