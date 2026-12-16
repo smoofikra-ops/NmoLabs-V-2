@@ -989,14 +989,6 @@ export const AboutPage: React.FC = () => {
                       <span>{isEn ? 'Explore Link' : 'اكتشف الرابط'}</span>
                       {isEn ? <ArrowRight size={14} /> : <ArrowLeft size={14} />}
                     </button>
-                  ) : linkCard.act ? (
-                    <button 
-                      onClick={() => handleScrollToSection(linkCard.act!)}
-                      className="text-xs font-bold text-[var(--color-primary)] flex items-center gap-1 group-hover:underline cursor-pointer"
-                    >
-                      <span>{isEn ? 'Explore Section' : 'استكشف القسم'}</span>
-                      {isEn ? <ArrowRight size={14} /> : <ArrowLeft size={14} />}
-                    </button>
                   ) : null}
                 </div>
               </motion.div>
