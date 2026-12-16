@@ -141,7 +141,7 @@ export const BookingModal = () => {
     setIsSubmitting(true);
 
     try {
-      const bookingId = `book_${Date.now()}`;
+      const bookingId = `book_${crypto.randomUUID()}`;
       const payload = {
         fullName: fullName.trim(),
         mobileNumber: mobileNumber.trim(),
@@ -196,8 +196,9 @@ export const BookingModal = () => {
             syncedId = eventData.id;
             setGcalSynced(true);
 
-            // Update Doc with Event ID
-            await setDoc(bookingDocRef, { ...payload, googleEventId: syncedId }).catch(() => {});
+            // Do not retry a Firestore write from the browser: public booking
+            // rules permit creation but only admins may update records.
+            // Persisting a Calendar event ID needs a verified server-side flow.
           }
         }
       } catch (gcalError) {
