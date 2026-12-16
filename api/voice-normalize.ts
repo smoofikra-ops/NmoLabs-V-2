@@ -1,3 +1,4 @@
+import { protectPublicPost } from './_security';
 import type { Request, Response } from "express";
 import { GoogleGenAI } from "@google/genai";
 
@@ -29,9 +30,7 @@ const fallbackSaudiArabic = (input: string) => {
 export default async function handler(req: Request, res: Response) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ success: false, message: "Method Not Allowed" });
-  }
+  if (!protectPublicPost(req,res,'voice-normalize',25,5*60_000)) return;
 
   let body: any = req.body;
   if (typeof body === "string") {
