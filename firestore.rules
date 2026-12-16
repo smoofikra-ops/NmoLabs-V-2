@@ -31,7 +31,7 @@ service cloud.firestore {
 
     function isValidBooking(data) {
       return data.keys().hasAll(['fullName', 'mobileNumber', 'clientType', 'serviceType', 'appointmentDate', 'appointmentTime', 'createdAt'])
-        && data.keys().size() <= 9
+        && data.keys().hasOnly(['fullName', 'mobileNumber', 'clientType', 'serviceType', 'notes', 'appointmentDate', 'appointmentTime', 'createdAt', 'googleEventId'])
         && data.fullName is string
         && data.fullName.size() >= 2
         && data.fullName.size() <= 128
@@ -41,8 +41,82 @@ service cloud.firestore {
         && (data.clientType == 'company' || data.clientType == 'individual')
         && data.serviceType is string
         && data.serviceType.size() <= 128
+        && (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 2000))
         && data.appointmentDate is string
-        && data.appointmentDate.size() == 10
+        && data.appointmentDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}
+        && data.appointmentTime is string
+        && data.appointmentTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]
+        && (!data.keys().hasAny(['googleEventId']) || data.googleEventId is string);
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow list: if isAdmin();
+      
+      allow create: if isValidId(bookingId) 
+        && isValidBooking(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidBooking(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin();
+    }
+    
+    match /partners/{partnerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
+)
+        && data.appointmentTime is string
+        && data.appointmentTime.size() <= 5
+        && (!data.keys().hasAny(['googleEventId']) || data.googleEventId is string);
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow list: if isAdmin();
+      
+      allow create: if isValidId(bookingId) 
+        && isValidBooking(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidBooking(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin();
+    }
+    
+    match /partners/{partnerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
+)
+        && (!data.keys().hasAny(['googleEventId']) || data.googleEventId is string);
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow list: if isAdmin();
+      
+      allow create: if isValidId(bookingId) 
+        && isValidBooking(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidBooking(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin();
+    }
+    
+    match /partners/{partnerId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
+)
         && data.appointmentTime is string
         && data.appointmentTime.size() <= 5
         && (!data.keys().hasAny(['googleEventId']) || data.googleEventId is string);
