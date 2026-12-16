@@ -49,3 +49,12 @@ Build validation: Blocked by Vercel daily deployment limit for the latest commit
 6. Use shared rate limiting at platform edge or persistent store before describing public endpoints as fully rate-limited.
 
 Do not merge or deploy this branch to production until tests pass and owner approves.
+
+## Follow-up — 2026-12-17
+- **Important new finding (high-priority privacy issue):** `src/services/kycSubmissionService.ts` logged the complete customer KYC payload and response to the browser console. Removed in commit `4dc1680d2b25`. This is a confirmed unnecessary exposure in browser diagnostics; no claim of external compromise.
+- **Firestore error information:** `src/lib/firebase.ts` serialized email, provider information, error metadata and Firestore path to console/errors. Redacted in commit `9496ba07b847`.
+- **Admin control caveat:** `src/components/AdminPanel.tsx` uses `isAdminMode` from Zustand client state, while `src/context/SiteContext.tsx` persists `nmo_site_config` in localStorage. It is not server authorization and must never secure privileged APIs; verify whether functionality is only local demo/config customization before replacing the UI or changing access.
+- **Firestore booking writes:** `src/components/BookingModal.tsx` writes directly to Firestore `bookings`. The actual deployed Firestore rules, App Check configuration and allowed user roles require separate examination. **Do not assume it is secure** merely because Firebase SDK is used. No Firebase rules were changed.
+- **Current blocker:** Latest security branch Vercel check indicates build-rate-limit, and no completed build for full set of fixes was available when reviewed. The previously READY preview at commit `8edc117a4636` does not contain the subsequent security changes.
+- **Deployment status:** No production release of security branch; production baseline remains unchanged.
+- **Remaining highest-priority checks:** examine Firestore `bookings` write policies, authorize admin operations server-side if any exist, review access to personal KYC records, run current-commit production-equivalent build and functional tests, and audit dependencies and historical secrets with approved credentials.
