@@ -149,6 +149,31 @@ const InteractiveShowcase = () => {
   );
 };
 
+const ZID_AR = ['دعم للتجار وقنوات تواصل متعددة', 'مدفوعات إلكترونية وخيارات تقسيط', 'تكامل مع شركات الشحن', 'ربط منصات البيع والشركاء', 'نقاط بيع ومخزون متزامن', 'أدوات تسويق وولاء العملاء', 'تقارير وتحليلات لأداء المتجر', 'سوق تطبيقات لتوسيع أعمالك'];
+const ZID_EN = ['Merchant support across multiple channels', 'Online payments and installment options', 'Shipping integrations', 'Marketplace and partner integrations', 'POS and synchronized inventory', 'Marketing and customer loyalty tools', 'Store analytics and reporting', 'An app marketplace to extend your store'];
+const ZidTypewriter = ({ isEn }: { isEn: boolean }) => {
+  const phrases = isEn ? ZID_EN : ZID_AR;
+  const [index, setIndex] = useState(0);
+  const [count, setCount] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { setIndex(0); setCount(0); }, [isEn]);
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const phrase = phrases[index];
+    const timer = window.setTimeout(() => {
+      if (count < phrase.length) setCount(count + 1);
+      else { setIndex((index + 1) % phrases.length); setCount(0); }
+    }, count < phrase.length ? 45 : 2200);
+    return () => window.clearTimeout(timer);
+  }, [phrases, index, count, paused]);
+  return <div className="flex min-w-0 flex-1 items-center gap-1">
+    <span className="sr-only">{phrases.join('؛ ')}</span>
+    <span aria-hidden="true" className="min-w-0 flex-1 min-h-[2.5em] flex items-center font-medium motion-reduce:hidden">{phrases[index].slice(0, count)}<span className="ms-0.5 border-s-2 border-[#7546ad] h-4" /></span>
+    <span aria-hidden="true" className="hidden motion-reduce:block">{phrases[0]}</span>
+    <button type="button" onClick={() => setPaused(p => !p)} aria-label={isEn ? (paused ? 'Resume animation' : 'Pause animation') : (paused ? 'استئناف الحركة' : 'إيقاف الحركة')} className="shrink-0 p-2 text-sm">{paused ? '▶' : 'Ⅱ'}</button>
+  </div>;
+};
+
 export const Hero = () => {
   const { config, updateConfig } = useSite();
   const [showAnalyzer, setShowAnalyzer] = useState(false);
@@ -234,6 +259,22 @@ export const Hero = () => {
             >
               {isEn ? 'Book a Free Consultation' : 'احجز استشارة مجانية'}
             </button>
+          </div>
+
+          <div className="mt-5 w-full max-w-3xl rounded-2xl border border-[#7546ad]/30 bg-[var(--surface-primary)]/90 px-3 py-3 sm:px-5 text-[var(--text-primary)]">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-black text-lg text-[#7546ad]" dir="ltr">Zid</span>
+                <span className="text-xs sm:text-sm font-bold">{isEn ? 'Zid Ambassador' : 'سفير زد'}</span>
+              </div>
+              <a href="https://safeer.zid.sa/s/ar/69168601973" target="_blank" rel="noopener noreferrer sponsored" className="shrink-0 rounded-full bg-[#7546ad] px-3 py-3 text-xs sm:text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                {isEn ? 'Start your store' : 'ابدأ متجرك على زد'}
+              </a>
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-start text-xs sm:text-sm">
+              <span className="shrink-0 font-bold">{isEn ? 'Why Zid?' : 'لماذا اخترنا زد؟'}</span>
+              <ZidTypewriter isEn={isEn} />
+            </div>
           </div>
 
           {/* Secondary homepage actions: ready-made websites before free analysis. */}
