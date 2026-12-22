@@ -2,9 +2,9 @@ import React from 'react';
 import { useSite } from '../context/SiteContext';
 import { ShoppingCart, Globe2, Blocks, ArrowUpLeft } from 'lucide-react';
 const cards = [
-  { slug:'ecommerce',image:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80', ar:'المتاجر الإلكترونية', en:'E-commerce Stores',desc:'إنشاء المتاجر على سلة وزد، تطوير المتاجر القائمة، وتجهيزها للنمو.',descEn:'Launch, improve, and grow online stores.',Icon:ShoppingCart },
-  { slug:'websites',image:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80', ar:'المواقع والصفحات التعريفية',en:'Websites & Landing Pages',desc:'مواقع الشركات والمؤسسات، الصفحات التعريفية وصفحات الهبوط.',descEn:'Corporate websites, business profiles, and landing pages.',Icon:Globe2 },
-  { slug:'software',image:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=900&q=80', ar:'الأنظمة والتطبيقات',en:'Apps & Business Systems',desc:'تطبيقات الجوال، الأنظمة المحاسبية وERP وCRM وحلول الأعمال المخصصة.',descEn:'Mobile apps, ERP, CRM and tailored software.',Icon:Blocks },
+  { slug:'ecommerce',image:'https://nmolabs-cdn.b-cdn.net/NmoLabs-official-website/pages/services/main-services/stores.png', ar:'المتاجر الإلكترونية', en:'E-commerce Stores',desc:'إنشاء المتاجر على سلة وزد، تطوير المتاجر القائمة، وتجهيزها للنمو.',descEn:'Launch, improve, and grow online stores.',Icon:ShoppingCart },
+  { slug:'websites',image:'https://nmolabs-cdn.b-cdn.net/NmoLabs-official-website/pages/services/main-services/websites.png', ar:'المواقع والصفحات التعريفية',en:'Websites & Landing Pages',desc:'مواقع الشركات والمؤسسات، الصفحات التعريفية وصفحات الهبوط.',descEn:'Corporate websites, business profiles, and landing pages.',Icon:Globe2 },
+  { slug:'software',image:'https://nmolabs-cdn.b-cdn.net/NmoLabs-official-website/pages/services/main-services/Apps.png', ar:'الأنظمة والتطبيقات',en:'Apps & Business Systems',desc:'تطبيقات الجوال، الأنظمة المحاسبية وERP وCRM وحلول الأعمال المخصصة.',descEn:'Mobile apps, ERP, CRM and tailored software.',Icon:Blocks },
 ];
 export const HomeServices = () => {
   const {config,updateConfig}=useSite(); const en=config.language==='en';
