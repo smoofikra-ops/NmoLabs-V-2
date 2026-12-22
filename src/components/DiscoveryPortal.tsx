@@ -737,7 +737,7 @@ export const DiscoveryPortal = () => {
         continue_path: formData.continuePath,
         current_url: formData.currentUrl,
         help_need: formData.helpNeed,
-        requested_extras: formData.requestedExtras,
+        requested_extras: formData.requestedExtras.join(" | "),
         form_version: "smart-kyc-decision-flow-v3",
       },
     };
