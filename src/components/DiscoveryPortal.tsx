@@ -141,6 +141,360 @@ const MAIN_GOALS: MainGoal[] = [
   },
 ];
 
+// Examples to help customers understand service scope; not contractual inclusions.
+const SERVICE_SCOPE: Record<string,{parts:string[];extras:string[]}> = {
+  "website": {
+    "parts": [
+      "تخطيط الصفحات وتجربة المستخدم",
+      "تصميم متجاوب للجوال",
+      "صفحات التعريف والخدمات",
+      "نماذج التواصل",
+      "تهيئة تقنية أساسية للبحث"
+    ],
+    "extras": [
+      "تحسين محركات البحث SEO",
+      "تهيئة حسابات Google والإعلانات",
+      "إنشاء وتهيئة حسابات التواصل الاجتماعي",
+      "التحليلات وتتبع التحويلات",
+      "كتابة المحتوى والتصميم",
+      "الدعم والصيانة"
+    ]
+  },
+  "ecommerce": {
+    "parts": [
+      "إعداد الأقسام والمنتجات",
+      "تصميم واجهة المتجر",
+      "إعداد خيارات الدفع والشحن",
+      "صفحات السياسات",
+      "اختبار رحلة الطلب"
+    ],
+    "extras": [
+      "SEO المنتجات والأقسام",
+      "الحسابات الإعلانية والبيكسلات",
+      "إنشاء حسابات التواصل الاجتماعي",
+      "إدخال المنتجات وصورها",
+      "ربط التحليلات",
+      "إدارة الحملات"
+    ]
+  },
+  "catalog-profile": {
+    "parts": [
+      "جمع معلومات النشاط",
+      "ترتيب المنتجات والخدمات",
+      "تصميم الملف التعريفي",
+      "نسخة رقمية متوافقة مع الجوال"
+    ],
+    "extras": [
+      "نسخة PDF",
+      "تصوير المنتجات",
+      "كتابة المحتوى",
+      "صفحة طلب عرض السعر"
+    ]
+  },
+  "digital-platform": {
+    "parts": [
+      "دراسة المستخدمين",
+      "تحديد الوظائف",
+      "تصميم الواجهات",
+      "التطوير والاختبار"
+    ],
+    "extras": [
+      "تسجيل الدخول والصلاحيات",
+      "لوحة تحكم",
+      "ربط الأنظمة",
+      "التحليلات"
+    ]
+  },
+  "website-redesign": {
+    "parts": [
+      "تقييم الموقع الحالي",
+      "تحسين الواجهات والجوال",
+      "تحسين التنقل والمحتوى",
+      "اختبار الأداء"
+    ],
+    "extras": [
+      "تحسين محركات البحث SEO",
+      "تهيئة حسابات Google والإعلانات",
+      "إنشاء وتهيئة حسابات التواصل الاجتماعي",
+      "التحليلات وتتبع التحويلات",
+      "كتابة المحتوى والتصميم",
+      "الدعم والصيانة"
+    ]
+  },
+  "audit-improvement": {
+    "parts": [
+      "تحليل الموقع أو المتجر",
+      "دراسة تجربة العميل",
+      "ترتيب فرص التحسين",
+      "تقرير خطة التنفيذ"
+    ],
+    "extras": [
+      "تنفيذ التحسينات",
+      "SEO",
+      "ربط التحليلات",
+      "اختبارات التحويل"
+    ]
+  },
+  "store-growth": {
+    "parts": [
+      "مراجعة رحلة الشراء",
+      "تحليل المنتجات والأقسام",
+      "تطوير صفحات التحويل",
+      "قياس الأداء"
+    ],
+    "extras": [
+      "SEO",
+      "الحملات الإعلانية",
+      "تهيئة التواصل الاجتماعي",
+      "السلات المتروكة",
+      "تتبع التحويلات"
+    ]
+  },
+  "marketing-growth": {
+    "parts": [
+      "تحديد الأهداف",
+      "دراسة الجمهور",
+      "خطة قنوات التسويق",
+      "قياس الأداء"
+    ],
+    "extras": [
+      "تهيئة Google Ads",
+      "تهيئة Meta وTikTok",
+      "حسابات التواصل",
+      "SEO",
+      "إدارة الحملات"
+    ]
+  },
+  "mobile-app": {
+    "parts": [
+      "دراسة المستخدمين",
+      "تخطيط الشاشات",
+      "برمجة التطبيق",
+      "اختبار الوظائف"
+    ],
+    "extras": [
+      "تسجيل الدخول",
+      "الإشعارات",
+      "بوابة دفع",
+      "لوحة إدارة"
+    ]
+  },
+  "web-app": {
+    "parts": [
+      "تحديد المسارات",
+      "تصميم الواجهات",
+      "تطوير الوظائف",
+      "الاختبار"
+    ],
+    "extras": [
+      "تسجيل الدخول",
+      "لوحة تحكم",
+      "ربط API",
+      "التقارير"
+    ]
+  },
+  "customer-portal": {
+    "parts": [
+      "حسابات العملاء",
+      "متابعة الطلبات",
+      "تجربة الجوال",
+      "اختبارات الصلاحيات"
+    ],
+    "extras": [
+      "رفع الملفات",
+      "الإشعارات",
+      "ربط CRM",
+      "المدفوعات"
+    ]
+  },
+  "internal-app": {
+    "parts": [
+      "مهام الموظفين",
+      "نماذج العمليات",
+      "تصميم الواجهات",
+      "الصلاحيات"
+    ],
+    "extras": [
+      "التقارير",
+      "الإشعارات",
+      "الربط المحاسبي",
+      "الموافقات"
+    ]
+  },
+  "custom-system": {
+    "parts": [
+      "تحليل الإجراءات",
+      "تصميم البيانات",
+      "واجهات النظام",
+      "التطوير والاختبار"
+    ],
+    "extras": [
+      "التقارير",
+      "تكاملات خارجية",
+      "نقل البيانات",
+      "الأتمتة"
+    ]
+  },
+  "erp": {
+    "parts": [
+      "المبيعات والمشتريات",
+      "المخزون",
+      "المستخدمون والصلاحيات",
+      "التقارير"
+    ],
+    "extras": [
+      "المحاسبة",
+      "الموارد البشرية",
+      "ربط المتجر",
+      "التقارير المتقدمة"
+    ]
+  },
+  "crm": {
+    "parts": [
+      "ملفات العملاء",
+      "متابعة الفرص",
+      "مهام المبيعات",
+      "سجل التواصل"
+    ],
+    "extras": [
+      "واتساب",
+      "حملات العملاء",
+      "أتمتة المتابعة",
+      "تقارير المبيعات"
+    ]
+  },
+  "dashboard": {
+    "parts": [
+      "تحديد المؤشرات",
+      "مصادر البيانات",
+      "لوحات التقارير",
+      "الصلاحيات"
+    ],
+    "extras": [
+      "تنبيهات",
+      "تصدير",
+      "توقعات",
+      "تكاملات"
+    ]
+  },
+  "ai-assistant": {
+    "parts": [
+      "تحديد وظيفة المساعد",
+      "مصادر المعرفة",
+      "تصميم المحادثات",
+      "اختبار الردود"
+    ],
+    "extras": [
+      "واتساب",
+      "ربط CRM",
+      "لوحة مراجعة",
+      "تسليم لموظف"
+    ]
+  },
+  "workflow-automation": {
+    "parts": [
+      "رسم الإجراءات",
+      "تحديد المهام المتكررة",
+      "بناء الأتمتة",
+      "اختبار الحالات"
+    ],
+    "extras": [
+      "تنبيهات",
+      "واتساب",
+      "موافقات",
+      "تقارير"
+    ]
+  },
+  "ai-data": {
+    "parts": [
+      "تحديد أهداف التحليل",
+      "تجهيز البيانات",
+      "لوحة النتائج",
+      "اختبار الجودة"
+    ],
+    "extras": [
+      "تقارير آلية",
+      "توقعات",
+      "ربط مصادر متعددة",
+      "الصلاحيات"
+    ]
+  },
+  "system-integration": {
+    "parts": [
+      "تحديد الأنظمة",
+      "فحص إمكانات الربط",
+      "تخطيط تدفق البيانات",
+      "اختبار التكامل"
+    ],
+    "extras": [
+      "مزامنة لحظية",
+      "تنبيهات الأخطاء",
+      "لوحة مراقبة",
+      "الأتمتة"
+    ]
+  },
+  "end-to-end": {
+    "parts": [
+      "دراسة الفكرة",
+      "خطة الإطلاق",
+      "بناء المشروع",
+      "اختبارات التشغيل"
+    ],
+    "extras": [
+      "تحسين محركات البحث SEO",
+      "تهيئة حسابات Google والإعلانات",
+      "إنشاء وتهيئة حسابات التواصل الاجتماعي",
+      "التحليلات وتتبع التحويلات",
+      "كتابة المحتوى والتصميم",
+      "الدعم والصيانة"
+    ]
+  },
+  "digital-transformation": {
+    "parts": [
+      "دراسة الوضع الحالي",
+      "تحديد فرص التحسين",
+      "خطة التحول",
+      "التنفيذ المرحلي"
+    ],
+    "extras": [
+      "ربط الأنظمة",
+      "الأتمتة",
+      "لوحات تحكم",
+      "تدريب الموظفين"
+    ]
+  },
+  "commerce-growth": {
+    "parts": [
+      "أهداف التجارة",
+      "بناء أو تطوير المتجر",
+      "تجربة الشراء",
+      "قياس النتائج"
+    ],
+    "extras": [
+      "تحسين محركات البحث SEO",
+      "تهيئة حسابات Google والإعلانات",
+      "إنشاء وتهيئة حسابات التواصل الاجتماعي",
+      "التحليلات وتتبع التحويلات",
+      "كتابة المحتوى والتصميم",
+      "الدعم والصيانة"
+    ]
+  },
+  "consultation": {
+    "parts": [
+      "فهم الاحتياج",
+      "تحليل الخيارات",
+      "ترتيب الأولويات",
+      "خارطة طريق مبدئية"
+    ],
+    "extras": [
+      "دراسة جدوى",
+      "خطة تقنية",
+      "عرض نطاق تفصيلي",
+      "تقدير الميزانية"
+    ]
+  }
+};
+
 const GCC_COUNTRIES = [
   { code: "+966", label: "🇸🇦 +966" },
   { code: "+971", label: "🇦🇪 +971" },
@@ -162,6 +516,7 @@ const CONTACT_TIME_SLOTS = Array.from({ length: 10 }, (_, index) => {
 type FormData = {
   mainGoal: MainGoalId | "";
   subService: string;
+  requestedExtras: string[];
   continuePath: ContinuePath | "";
   description: string;
   currentUrl: string;
@@ -185,6 +540,7 @@ export const DiscoveryPortal = () => {
   const emptyForm: FormData = {
     mainGoal: "",
     subService: "",
+    requestedExtras: [],
     continuePath: "",
     description: "",
     currentUrl: "",
@@ -245,6 +601,10 @@ export const DiscoveryPortal = () => {
     [selectedGoal, formData.subService],
   );
 
+  const serviceScope = selectedService ? SERVICE_SCOPE[selectedService.id] : undefined;
+  const toggleExtra = (extra: string) => setFormData((current) => ({ ...current,
+    requestedExtras: current.requestedExtras.includes(extra) ? current.requestedExtras.filter((x) => x !== extra) : [...current.requestedExtras, extra]
+  }));
   const screenOrder = useMemo(() => {
     if (formData.continuePath === "details") return ["goal", "service", "path", "details", "contact"];
     if (formData.continuePath === "help") return ["goal", "service", "path", "help", "contact"];
@@ -263,6 +623,7 @@ export const DiscoveryPortal = () => {
       ...current,
       mainGoal: goal,
       subService: "",
+      requestedExtras: [],
       continuePath: "",
     }));
   };
@@ -323,6 +684,7 @@ export const DiscoveryPortal = () => {
       formData.platform ? "المنصة / التقنية: " + formData.platform : "",
       formData.budget ? "الميزانية: " + formData.budget : "",
       formData.timeline ? "الموعد: " + formData.timeline : "",
+      formData.requestedExtras.length ? "الخدمات الإضافية المطلوبة للدراسة: " + formData.requestedExtras.join("، ") : "",
       "",
       "الاسم: " + formData.name,
       "الجوال: " + formData.phone,
@@ -357,7 +719,7 @@ export const DiscoveryPortal = () => {
         company: formData.company.trim(),
       },
       project_information: {
-        description: [formData.description, formData.helpNeed, formData.currentUrl, formData.platform]
+        description: [formData.description, formData.helpNeed, formData.currentUrl, formData.platform, formData.requestedExtras.length ? "Extra service interests: "+formData.requestedExtras.join(", ") : ""]
           .filter(Boolean)
           .join(" | "),
         budget: formData.budget,
@@ -375,7 +737,8 @@ export const DiscoveryPortal = () => {
         continue_path: formData.continuePath,
         current_url: formData.currentUrl,
         help_need: formData.helpNeed,
-        form_version: "smart-kyc-decision-flow-v2",
+        requested_extras: formData.requestedExtras,
+        form_version: "smart-kyc-decision-flow-v3",
       },
     };
 
@@ -515,7 +878,11 @@ export const DiscoveryPortal = () => {
   const backVisible = screen !== "goal";
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]" style={{
+      "--bg-primary":"#F8FAFC","--surface-primary":"#FFFFFF","--surface-secondary":"#EFF6FF",
+      "--text-primary":"#0F172A","--text-secondary":"#334155","--text-muted":"#475569",
+      "--color-primary":"#1D4ED8","--border-default":"#CBD5E1","--interactive-border":"#93C5FD"
+    } as React.CSSProperties}>
       <KycTechBackground />
       <div className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--surface-primary)]/88 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 py-2.5 sm:px-6 sm:py-4">
@@ -682,9 +1049,9 @@ export const DiscoveryPortal = () => {
                       <motion.button
                         key={service.id}
                         type="button"
-                        onClick={() => setField("subService", service.id)}
-                        whileHover={{ y: -5, scale: 1.012 }}
-                        whileTap={{ y: 1, scale: 0.99 }}
+                        onClick={() => setFormData((current) => ({...current,subService:service.id,requestedExtras:[]}))}
+                        whileHover={{ y: -1 }}
+                        whileTap={{ y: 0 }}
                         aria-pressed={selected}
                         className={
                           "group relative overflow-hidden rounded-[24px] border p-5 text-start transition-all duration-300 [transform-style:preserve-3d] " +
@@ -722,6 +1089,14 @@ export const DiscoveryPortal = () => {
                     );
                   })}
                 </div>
+                {serviceScope && <div className="mt-4 rounded-2xl border border-[#CBD5E1] bg-white p-4 sm:p-6 text-[#0F172A]">
+                  <h2 className="text-base font-black">{isEn ? "What does this service usually involve?" : "وش يتكون منه المشروع؟"}</h2>
+                  <p className="mt-1 text-sm text-[#475569]">{isEn ? "Examples of project components. The final scope is agreed after review." : "هذه أمثلة على أركان المشروع، ويتم تأكيد نطاق العمل الفعلي بعد مراجعة طلبك."}</p>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {serviceScope.parts.map((item) => <div key={item} className="flex items-start gap-2 text-sm font-medium"><Check size={17} className="mt-0.5 shrink-0 text-[#1D4ED8]"/>{item}</div>)}
+                  </div>
+                  <p className="mt-3 text-sm text-[#475569]">{isEn ? "You can also choose optional services such as SEO, ad accounts and social channels in the details step." : "تقدر كذلك تختار خدمات إضافية مثل SEO والحسابات الإعلانية والتواصل الاجتماعي في خطوة التفاصيل."}</p>
+                </div>}
               </div>
             )}
 
@@ -800,6 +1175,19 @@ export const DiscoveryPortal = () => {
 
             {screen === "details" && (
               <div className="mx-auto max-w-3xl space-y-5">
+                {serviceScope && <fieldset className="rounded-2xl border border-[#CBD5E1] bg-white p-4 sm:p-6 text-[#0F172A]">
+                  <legend className="px-1 text-base font-black">{isEn ? "Optional services to discuss" : "خدمات إضافية تهمك (اختياري)"}</legend>
+                  <p className="mb-3 text-sm text-[#475569]">{isEn ? "Choose any relevant services; selection does not add fees or confirm inclusion." : "حدد اللي تبي نناقشه معك، بدون أي التزام أو رسوم تلقائية."}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {serviceScope.extras.map((item) => {
+                      const selected = formData.requestedExtras.includes(item);
+                      return <button type="button" key={item} aria-pressed={selected} onClick={() => toggleExtra(item)}
+                        className={"flex min-h-12 items-center gap-2 rounded-xl border p-3 text-start text-xs font-bold sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] "+(selected?"border-[#1D4ED8] bg-[#EFF6FF]":"border-[#CBD5E1] bg-white")}>
+                        <span className={"flex h-5 w-5 shrink-0 items-center justify-center rounded border "+(selected?"border-[#1D4ED8] bg-[#1D4ED8] text-white":"border-[#94A3B8]")}>{selected&&<Check size={14}/>}</span>{item}
+                      </button>;
+                    })}
+                  </div>
+                </fieldset>}
                 <label className="block rounded-3xl border border-[var(--border-default)] bg-[var(--surface-primary)] p-6">
                   <span className="mb-2 block font-black">{isEn ? "Describe what you want to build or improve" : "اشرح لنا باختصار وش تبغى نبني أو نطوّر"}</span>
                   <textarea
@@ -1085,7 +1473,7 @@ export const DiscoveryPortal = () => {
           {screen === "details" && (
             <button
               type="button"
-              disabled={!formData.description.trim()}
+              disabled={false}
               onClick={() => { setScreen("contact"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               className={"inline-flex min-h-11 min-w-[150px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black sm:min-w-[170px] sm:px-7 sm:py-3.5 " + (formData.description.trim() ? "bg-[var(--color-primary)] text-white shadow-[0_12px_30px_rgba(15,98,254,0.28)] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgba(15,98,254,0.34)] transition-all" : "cursor-not-allowed border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-muted)]")}
             >
@@ -1097,7 +1485,7 @@ export const DiscoveryPortal = () => {
           {screen === "help" && (
             <button
               type="button"
-              disabled={!formData.helpNeed.trim()}
+              disabled={false}
               onClick={() => { setScreen("contact"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
               className={"inline-flex min-h-11 min-w-[150px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black sm:min-w-[170px] sm:px-7 sm:py-3.5 " + (formData.helpNeed.trim() ? "bg-[var(--color-primary)] text-white shadow-[0_12px_30px_rgba(15,98,254,0.28)] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgba(15,98,254,0.34)] transition-all" : "cursor-not-allowed border border-[var(--border-default)] bg-[var(--surface-secondary)] text-[var(--text-muted)]")}
             >
